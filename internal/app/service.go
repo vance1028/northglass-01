@@ -352,7 +352,7 @@ func fulfilWaitlistLocked(d *store.Data, now time.Time) {
 		}
 	}
 	sort.Slice(pending, func(i, j int) bool {
-		return pending[i].DepositAt.After(pending[j].DepositAt)
+		return pending[i].DepositAt.Before(pending[j].DepositAt)
 	})
 	for _, e := range pending {
 		v := d.Voyages[e.VoyageID]
